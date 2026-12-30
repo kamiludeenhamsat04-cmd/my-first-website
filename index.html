@@ -12,6 +12,8 @@ h1{margin:20px 0 8px;font-size:clamp(34px,6vw,52px);line-height:1.05}.by{margin:
 #quote{font-size:clamp(21px,3.4vw,28px);line-height:1.45;font-style:italic;min-height:92px;display:grid;place-items:center}
 #fact{background:#fff5f7;border-left:5px solid #d97b9c;border-radius:14px;padding:16px 18px;font-family:Arial,sans-serif;line-height:1.55;min-height:76px}
 button{margin-top:26px;background:#5b3427;color:#fff;border:0;border-radius:999px;padding:15px 30px;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 10px 24px rgba(91,52,39,.28)}button:hover{background:#7a4636;transform:translateY(-1px)}
+.copy-quote-button{margin-left:10px;background:#fff;color:#5b3427;border:2px solid #d97b9c;box-shadow:none}
+.copy-quote-status{min-height:1.4em;color:#563b35;font-family:Arial,sans-serif;font-size:.9rem}
 .footer{margin-top:24px;font-family:Arial,sans-serif;font-size:13px;color:#9a6a5c}
 </style>
 </head>
@@ -20,10 +22,13 @@ button{margin-top:26px;background:#5b3427;color:#fff;border:0;border-radius:999p
 <span class="badge">#MyFirstWebsite</span>
 <h1>Law Student Motivation</h1>
 <p class="by">by Adekunle Hamsat</p>
-<p id="quote"></p>
+<p id="quote" data-motivation-quote></p>
 <p id="fact"></p>
 <button id="btn" type="button">Show me another</button>
-<p class="footer">Built for the Goodwall challenge in GitHub Codespaces</p>
+<!-- Small improvement generated with GitHub Copilot Free: copy this quote -->
+<button class="copy-quote-button" id="copy-quote-button" type="button">Copy this quote</button>
+<p class="copy-quote-status" id="copy-quote-status" aria-live="polite"></p>
+<p class="footer">Built for the Goodwall challenge in GitHub Codespaces with GitHub Copilot Free</p>
 </main>
 <script>
 const items=[
@@ -37,8 +42,11 @@ const items=[
 ["Confidence grows each time you explain a principle in your own words.","Fun fact: Stare decisis means to stand by things decided."]
 ];
 let last=-1;const q=document.getElementById('quote'),f=document.getElementById('fact');
-function show(){let i;do{i=Math.floor(Math.random()*items.length)}while(i===last);last=i;q.textContent=items[i][0];f.textContent=items[i][1];}
+function show(){let i;do{i=Math.floor(Math.random()*items.length)}while(i===last);last=i;q.textContent=items[i][0];f.textContent=items[i][1];document.getElementById('copy-quote-status').textContent='';}
 document.getElementById('btn').addEventListener('click',show);show();
+const copyQuoteButton=document.querySelector('#copy-quote-button');
+const copyQuoteStatus=document.querySelector('#copy-quote-status');
+copyQuoteButton.addEventListener('click',async()=>{const quote=document.querySelector('[data-motivation-quote]');try{await navigator.clipboard.writeText(quote.innerText);copyQuoteStatus.textContent='Quote copied!';}catch{copyQuoteStatus.textContent='Copy unavailable. Please select and copy the quote.';}});
 </script>
 </body>
 </html>

@@ -44,8 +44,7 @@ const items=[
 let last=-1;const q=document.getElementById('quote'),f=document.getElementById('fact');
 function show(){let i;do{i=Math.floor(Math.random()*items.length)}while(i===last);last=i;q.textContent=items[i][0];f.textContent=items[i][1];document.getElementById('copy-quote-status').textContent='';}
 document.getElementById('btn').addEventListener('click',show);show();
-const copyQuoteButton=document.querySelector('#copy-quote
--button');
+const copyQuoteButton=document.querySelector('#copy-quote-button');
 const copyQuoteStatus=document.querySelector('#copy-quote-status');
 copyQuoteButton.addEventListener('click',async()=>{const quote=document.querySelector('[data-motivation-quote]');try{await navigator.clipboard.writeText(quote.innerText);copyQuoteStatus.textContent='Quote copied!';}catch{copyQuoteStatus.textContent='Copy unavailable. Please select and copy the quote.';}});
 </script>

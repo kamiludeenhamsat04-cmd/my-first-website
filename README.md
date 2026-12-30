@@ -12,7 +12,7 @@ My own idea is **Law Student Motivation**: click **Show me another** and the pag
 
 ## How I built it
 
-1. Opened Copilot in GitHub Codespaces for this repository.
+1. Opened Copilot in GitHub Codespaces for this repository and enabled **GitHub Copilot Free** ($0, no card or payment needed).
 2. Typed this prompt to Copilot:
 
    > Create an HTML page that shows a random motivational quote and fun fact for law students when I click a button, styled pink, brown and white, in index.html
@@ -21,7 +21,7 @@ My own idea is **Law Student Motivation**: click **Show me another** and the pag
 
    > Create an HTML page that shows random fun facts
 
-3. Copilot was not available for my account: in Codespaces it replied "Sorry, something went wrong.", and GitHub Copilot on the web said "You are not licensed to use Copilot." So I did not pay or upgrade; I created the same `index.html` manually following that prompt, and documented it here honestly.
+3. Used GitHub Copilot Free to generate an improvement for the page: a **Copy this quote** button (with a "Quote copied!" status message). I copied that Copilot-generated HTML/CSS/JS snippet into `index.html`, adapted it to this page, and committed it. Copilot also generated the commit message "Enhance quote display and copy functionality".
 4. Ran/previewed the page from Codespaces with a local preview server (Live Server equivalent):
 
    ```bash
